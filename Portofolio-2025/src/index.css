@@ -1,0 +1,811 @@
+/* =============================================
+   index.css - File CSS untuk Website Portofolio
+   Warna dominan biru, desain sederhana & rapi
+   ============================================= */
+
+/* ---- RESET & BASE ---- */
+/* Menghapus margin/padding default browser */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Variabel warna - mudah diubah dari satu tempat */
+:root {
+  --biru-utama: #2563eb;
+  --biru-gelap: #1d4ed8;
+  --biru-muda: #dbeafe;
+  --biru-sangat-muda: #eff6ff;
+  --teks-gelap: #1e293b;
+  --teks-abu: #64748b;
+  --teks-putih: #ffffff;
+  --abu-muda: #f8fafc;
+  --border: #e2e8f0;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 6px 20px rgba(37, 99, 235, 0.15);
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--abu-muda);
+  color: var(--teks-gelap);
+  line-height: 1.6;
+}
+
+/* ---- LAYOUT WRAPPER ---- */
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-konten {
+  flex: 1;  /* Agar footer selalu di bawah */
+}
+
+/* =============================================
+   NAVBAR
+   ============================================= */
+.navbar {
+  background-color: var(--teks-putih);
+  border-bottom: 2px solid var(--biru-muda);
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow);
+  height: 64px;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--biru-utama);
+  text-decoration: none;
+}
+
+.brand-icon {
+  font-size: 1.4rem;
+}
+
+.brand-text {
+  color: var(--biru-utama);
+}
+
+.navbar-menu {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+}
+
+/* Link navigasi */
+.nav-link {
+  text-decoration: none;
+  color: var(--teks-abu);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--biru-utama);
+  background-color: var(--biru-sangat-muda);
+}
+
+/* Link yang sedang aktif (halaman saat ini) */
+.nav-link.aktif {
+  color: var(--biru-utama);
+  background-color: var(--biru-muda);
+  font-weight: 600;
+}
+
+/* =============================================
+   HERO SECTION
+   ============================================= */
+.hero-section {
+  background: linear-gradient(135deg, var(--biru-utama) 0%, var(--biru-gelap) 100%);
+  padding: 60px 40px;
+  color: var(--teks-putih);
+}
+
+.hero-konten {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+/* Foto profil */
+.hero-foto-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.hero-foto {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.5);
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.foto-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.foto-placeholder.besar {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 4px solid var(--biru-muda);
+}
+
+.foto-profil-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.foto-profil-img.besar {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 4px solid var(--biru-muda);
+  object-fit: cover;
+  object-position: center top;
+}
+
+.foto-emoji {
+  font-size: 4rem;
+}
+
+.foto-badge {
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+/* Teks hero */
+.hero-teks {
+  flex: 1;
+}
+
+.hero-sapaan {
+  font-size: 1rem;
+  opacity: 0.85;
+  margin-bottom: 8px;
+}
+
+.hero-nama {
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.hero-status {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.status-badge {
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+.hero-deskripsi {
+  font-size: 1rem;
+  opacity: 0.9;
+  margin-bottom: 24px;
+  line-height: 1.7;
+  max-width: 500px;
+}
+
+/* Tombol di hero */
+.hero-tombol {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.tombol-utama {
+  background-color: var(--teks-putih);
+  color: var(--biru-utama);
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.tombol-utama:hover {
+  background-color: var(--biru-muda);
+  transform: translateY(-2px);
+}
+
+.tombol-sekunder {
+  background-color: transparent;
+  color: var(--teks-putih);
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  transition: all 0.2s ease;
+}
+
+.tombol-sekunder:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+/* =============================================
+   SECTION CONTAINER (digunakan di banyak halaman)
+   ============================================= */
+.section-container {
+  padding: 60px 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Section dengan background abu-abu */
+.section-abu {
+  background-color: var(--abu-muda);
+  max-width: 100%;
+  padding: 60px 0;
+}
+
+.section-abu .section-judul,
+.section-abu .pendidikan-grid {
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 40px;
+}
+
+.section-judul {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-judul h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--teks-gelap);
+  margin-bottom: 8px;
+}
+
+.section-judul p {
+  color: var(--teks-abu);
+  font-size: 1rem;
+}
+
+/* =============================================
+   SKILL SECTION
+   ============================================= */
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 20px;
+}
+
+.skill-card {
+  background-color: var(--teks-putih);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px 16px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  transition: all 0.2s ease;
+}
+
+.skill-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-3px);
+  border-color: var(--biru-muda);
+}
+
+.skill-icon {
+  font-size: 2.4rem;
+  margin-bottom: 10px;
+}
+
+.skill-nama {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--teks-gelap);
+  margin-bottom: 6px;
+}
+
+.skill-level {
+  display: inline-block;
+  background-color: var(--biru-muda);
+  color: var(--biru-utama);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+/* =============================================
+   EDUCATION SECTION
+   ============================================= */
+.pendidikan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.pendidikan-card {
+  background-color: var(--teks-putih);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  gap: 16px;
+  box-shadow: var(--shadow);
+  transition: all 0.2s ease;
+}
+
+.pendidikan-card:hover {
+  box-shadow: var(--shadow-hover);
+  border-color: var(--biru-muda);
+}
+
+.pendidikan-emoji {
+  font-size: 2.4rem;
+  flex-shrink: 0;
+}
+
+.pendidikan-jenjang {
+  display: inline-block;
+  background-color: var(--biru-utama);
+  color: white;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.pendidikan-nama {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--teks-gelap);
+  margin-bottom: 4px;
+}
+
+.pendidikan-tahun {
+  font-size: 0.85rem;
+  color: var(--teks-abu);
+  margin-bottom: 8px;
+}
+
+.pendidikan-deskripsi {
+  font-size: 0.9rem;
+  color: var(--teks-abu);
+  line-height: 1.6;
+}
+
+/* =============================================
+   ABOUT PAGE
+   ============================================= */
+.about-konten {
+  display: flex;
+  gap: 50px;
+  align-items: flex-start;
+}
+
+.about-foto {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.about-teks {
+  flex: 1;
+}
+
+.about-teks h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--biru-utama);
+  margin-bottom: 16px;
+}
+
+.about-teks p {
+  color: var(--teks-abu);
+  margin-bottom: 14px;
+  line-height: 1.7;
+  font-size: 0.97rem;
+}
+
+/* Grid info singkat di halaman about */
+.about-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.info-item {
+  background-color: var(--biru-sangat-muda);
+  border: 1px solid var(--biru-muda);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.info-label {
+  font-size: 0.8rem;
+  color: var(--biru-utama);
+  font-weight: 600;
+}
+
+.info-nilai {
+  font-size: 0.9rem;
+  color: var(--teks-gelap);
+  font-weight: 500;
+}
+
+/* =============================================
+   PROJECT PAGE
+   ============================================= */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.project-card {
+  background-color: var(--teks-putih);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-4px);
+  border-color: var(--biru-muda);
+}
+
+.project-emoji {
+  background: linear-gradient(135deg, var(--biru-muda), var(--biru-sangat-muda));
+  font-size: 3rem;
+  text-align: center;
+  padding: 30px;
+  border-bottom: 1px solid var(--border);
+}
+
+.project-info {
+  padding: 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.project-nama {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--teks-gelap);
+}
+
+.project-deskripsi {
+  font-size: 0.88rem;
+  color: var(--teks-abu);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.project-teknologi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.tag-teknologi {
+  background-color: var(--biru-muda);
+  color: var(--biru-utama);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* =============================================
+   CONTACT PAGE
+   ============================================= */
+.contact-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.contact-info {
+  background-color: var(--biru-utama);
+  color: white;
+  padding: 30px;
+  border-radius: 12px;
+}
+
+.contact-info h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.contact-info p {
+  opacity: 0.9;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.kontak-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.9rem;
+}
+
+.kontak-item:last-child {
+  border-bottom: none;
+}
+
+/* Form kontak */
+.contact-form-wrapper {
+  background-color: var(--teks-putih);
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--teks-gelap);
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 10px 14px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--teks-gelap);
+  background-color: var(--abu-muda);
+  transition: border-color 0.2s ease;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--biru-utama);
+  background-color: var(--teks-putih);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.tombol-submit {
+  background-color: var(--biru-utama);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.tombol-submit:hover {
+  background-color: var(--biru-gelap);
+  transform: translateY(-2px);
+}
+
+/* Pesan sukses */
+.pesan-sukses {
+  background-color: #d1fae5;
+  border: 1px solid #6ee7b7;
+  color: #065f46;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+.footer {
+  background-color: var(--teks-gelap);
+  color: rgba(255, 255, 255, 0.8);
+  padding: 30px 40px;
+  text-align: center;
+  margin-top: auto;
+}
+
+.footer-konten {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.footer-nama {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: white;
+}
+
+.footer-teks {
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+.footer-copyright {
+  font-size: 0.82rem;
+  opacity: 0.6;
+  margin-top: 4px;
+}
+
+/* =============================================
+   RESPONSIVE - untuk HP (layar kecil)
+   ============================================= */
+@media (max-width: 768px) {
+  /* Navbar di HP */
+  .navbar {
+    padding: 0 16px;
+    flex-direction: column;
+    height: auto;
+    padding: 12px 16px;
+    gap: 10px;
+  }
+
+  .navbar-menu {
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav-link {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+  }
+
+  /* Hero di HP - susun vertikal */
+  .hero-section {
+    padding: 40px 20px;
+  }
+
+  .hero-konten {
+    flex-direction: column;
+    text-align: center;
+    gap: 24px;
+  }
+
+  .hero-nama {
+    font-size: 1.8rem;
+  }
+
+  .hero-status {
+    justify-content: center;
+  }
+
+  .hero-tombol {
+    justify-content: center;
+  }
+
+  /* Section di HP */
+  .section-container {
+    padding: 40px 20px;
+  }
+
+  /* About di HP - susun vertikal */
+  .about-konten {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Contact di HP - susun vertikal */
+  .contact-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  /* Project grid di HP */
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Skill grid di HP */
+  .skill-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer {
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-nama {
+    font-size: 1.5rem;
+  }
+
+  .skill-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-tombol {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .tombol-utama,
+  .tombol-sekunder {
+    width: 100%;
+    text-align: center;
+  }
+}
